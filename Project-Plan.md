@@ -35,17 +35,49 @@ The following tools will be used:
 ---
 
 ## Workflow
-The analysis will follow these steps:
 
-1. Perform quality control of sequencing reads (FastQC)  
-2. Trim reads if necessary  
-3. Assemble the genome using long-read data (PacBio)  
-4. Evaluate the assembly quality (QUAST)  
-5. Perform genome annotation (Prokka)  
-6. Map RNA-seq reads to the assembled genome (BWA)  
-7. Count reads and perform differential expression analysis (DESeq2)  
-8. Analyze Tn-seq data to identify genes important for bacterial fitness  
-9. Interpret results in relation to survival in human serum and antibiotic resistance  
+The analysis will follow these steps in the correct order:
+
+1. Quality control of raw reads (FastQC)  
+   - Input: raw FASTQ files  
+   - Output: quality reports (.html)  
+   - Time: few minutes  
+
+2. Genome assembly (Flye)  
+   - Input: long-read sequencing data (PacBio)  
+   - Output: assembled genome (.fasta)  
+   - Time: several hours  
+
+3. Assembly evaluation (QUAST, BUSCO)  
+   - Input: assembled genome  
+   - Output: quality metrics and reports  
+   - Time: ~1–2 hours  
+
+4. Genome annotation (Prokka)  
+   - Input: assembled genome  
+   - Output: annotated genome (.gff, .faa)  
+   - Time: <1 hour  
+
+5. RNA-seq analysis  
+   - Mapping reads (BWA)  
+   - Counting reads (HTSeq / FeatureCounts)  
+   - Differential expression (DESeq2)  
+   - Time: several hours  
+
+6. Tn-seq analysis  
+   - Mapping reads (BWA + Samtools)  
+   - Identify essential genes (TRANSIT)  
+   - Time: ~1–2 hours  
+
+7. Interpretation of results  
+   - Compare gene expression and fitness results  
+   - Relate findings to survival in human serum and antibiotic resistance  
+
+---
+
+## Workflow diagram
+
+QC → Assembly → Evaluation → Annotation → RNA-seq ↔ Tn-seq → Interpretation
 
 ---
 
