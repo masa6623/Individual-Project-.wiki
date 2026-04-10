@@ -77,8 +77,39 @@ The analysis will follow these steps in the correct order:
 
 ## Workflow diagram
 
-QC → Assembly → Evaluation → Annotation → RNA-seq ↔ Tn-seq → Interpretation
-
+Raw data (.fastq.gz)
+        |
+        v
+[QC & Trimming ~1h]
+FastQC → Trimmomatic → FastQC
+        |
+        v
+[Genome Assembly ~5–10h]
+Flye (long-read assembly)
+        |
+        v
+[Polishing ~10–12h]
+BWA + Pilon
+        |
+        v
+[Assembly Evaluation ~2h]
+QUAST + BUSCO
+        |
+        v
+[Annotation <1h]
+Prokka
+        |
+        v
+ -------------------------------
+ |                             |
+ v                             v
+[RNA-seq ~10–20h]         [Tn-seq ~1–2h]
+BWA → HTSeq → DESeq2      BWA → TRANSIT
+ |                             |
+ -------------+----------------
+              |
+              v
+        [Interpretation]
 ---
 
 ## Time frame
