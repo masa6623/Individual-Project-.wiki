@@ -2,21 +2,20 @@
 ### https://pubmed.ncbi.nlm.nih.gov/29162049/ 
 
 ## Project Overview
-In this project, I will analyze RNA-seq and Tn-seq data from vancomycin-resistant *Enterococcus faecium*. The aim of this project is to identify genes that are important for bacterial growth and survival in human serum compared to rich medium conditions. This project will help in understanding the molecular mechanisms underlying bacterial adaptation to host environments. It is based on the selected research paper and will help me understand how sequencing data can be used to study gene function and antibiotic resistance.
+In this project, I will analyze RNA-seq data from vancomycin-resistant Enterococcus faecium. The aim of this project is to identify genes that are important for bacterial growth and survival in human serum compared to rich medium conditions. This project will help in understanding the molecular mechanisms underlying bacterial adaptation to host environments. It is based on the selected research paper and will help me understand how sequencing data can be used to study gene function and antibiotic resistance.
+This project integrates genome assembly and transcriptomic analysis to study bacterial adaptation.
 
 ## Goals
 - Understand the biological mechanisms of Enterococcus faecium adaptation to human serum
 - Identify genes that are differentially expressed between human serum and rich medium  
-- Identify genes important for bacterial fitness using Tn-seq data  
 - Explore how *E. faecium* adapts to host conditions  
 - Relate results to antibiotic resistance  
 
 ## Research Question
 
-- Which genes are differentially expressed in Enterococcus faecium when grown in human serum compared to rich medium , as determined by RNA-seq analysis?
-- Which genes are essential for survival in human serum based on Tn-seq data?
+- Which genes are differentially expressed in Enterococcus faecium when grown in human serum compared to rich medium, as determined by RNA-seq analysis?
 - What biological pathways are involved in adaptation to host conditions?
-These questions will be addressed using genome assembly, RNA-seq differential expression analysis, and Tn-seq fitness analysis.
+These questions will be addressed using genome assembly and RNA-seq differential expression analysis.
 
 ## Type of sample
 - Bacterial samples (*Enterococcus faecium*, strain E745)  
@@ -57,7 +56,7 @@ The following tools will be used:
 - SAMtools → processing alignment files
 - HTSeq → read counting
 - DESeq2 → differential expression analysis
-- ResFinder (via ABRicate) → identification of antibiotic resistance genes
+- ResFinder  → identification of antibiotic resistance genes
 - BLAST → plasmid identification and sequence comparison
 - IGV → genome visualization
 
