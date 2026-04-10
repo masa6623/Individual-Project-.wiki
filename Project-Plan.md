@@ -113,6 +113,9 @@ The analysis will follow these steps:
    - RNA-seq and Tn-seq results are compared to identify key genes involved in survival in human serum.  
    - Findings are related to bacterial adaptation and antibiotic resistance.  
 
+## Flow Chart
+<img width="900" height="1200" alt="image" src="https://github.com/user-attachments/assets/abab0dbb-c665-44d9-aaa4-c1e1294cbcd0" />
+
 ## Input and Output
 
 The following table summarizes the input and output of each analysis step.
