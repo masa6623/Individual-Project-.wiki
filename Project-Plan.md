@@ -77,39 +77,28 @@ The analysis will follow these steps in the correct order:
 
 ## Workflow diagram
 
-Raw data (.fastq.gz)
-        |
-        v
-[QC & Trimming ~1h]
-FastQC → Trimmomatic → FastQC
-        |
-        v
-[Genome Assembly ~5–10h]
-Flye (long-read assembly)
-        |
-        v
-[Polishing ~10–12h]
-BWA + Pilon
-        |
-        v
-[Assembly Evaluation ~2h]
-QUAST + BUSCO
-        |
-        v
-[Annotation <1h]
-Prokka
-        |
-        v
- -------------------------------
- |                             |
- v                             v
-[RNA-seq ~10–20h]         [Tn-seq ~1–2h]
-BWA → HTSeq → DESeq2      BWA → TRANSIT
- |                             |
- -------------+----------------
-              |
-              v
-        [Interpretation]
+## Workflow diagram
+
+```mermaid
+flowchart TD
+
+A[Raw data (.fastq.gz)] --> B[QC & Trimming<br/>FastQC + Trimmomatic (~1h)]
+
+B --> C[Genome Assembly<br/>Flye (~5–10h)]
+
+C --> D[Polishing<br/>BWA + Pilon (~10–12h)]
+
+D --> E[Assembly Evaluation<br/>QUAST + BUSCO (~2h)]
+
+E --> F[Annotation<br/>Prokka (<1h)]
+
+F --> G[RNA-seq Analysis<br/>BWA → HTSeq → DESeq2 (~10–20h)]
+
+F --> H[Tn-seq Analysis<br/>BWA → TRANSIT (~1–2h)]
+
+G --> I[Interpretation]
+
+H --> I
 ---
 
 ## Time frame
