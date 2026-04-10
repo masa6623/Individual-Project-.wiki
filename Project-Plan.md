@@ -1,4 +1,7 @@
-# Project Plan
+# Research Article:[RNA-seq and Tn-seq reveal fitness
+determinants of vancomycin-resistant
+Enterococcus faecium during growth in
+human serum](https://pubmed.ncbi.nlm.nih.gov/29162049/)
 
 ## Project Overview
 In this project, I will analyze RNA-seq and Tn-seq data from vancomycin-resistant *Enterococcus faecium*. The goal is to identify genes that are important for bacterial growth and survival in human serum compared to rich medium conditions. This project is based on the selected research paper and will help me understand how sequencing data can be used to study gene function and antibiotic resistance.
